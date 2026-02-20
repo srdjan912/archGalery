@@ -1,0 +1,76 @@
+<div class="home">
+  <!-- Hero Section -->
+  <section class="hero" @fadeInUp>
+    <div class="hero-content">
+      <h1 class="hero-title">Redefining Spaces</h1>
+      <p class="hero-subtitle">Explore extraordinary architecture that shapes our world</p>
+      <a href="#gallery" class="hero-cta">Discover Projects</a>
+    </div>
+    <div class="hero-overlay"></div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="section-header" @fadeInUp>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">A curated collection of architectural excellence</p>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="category-filter" @fadeInUp>
+        <button 
+          *ngFor="let category of categories" 
+          class="filter-btn"
+          [class.active]="selectedCategory === category"
+          (click)="filterByCategory(category)">
+          {{ category }}
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" [@listAnimation]="filteredProjects.length">
+        <article 
+          *ngFor="let project of filteredProjects" 
+          class="project-card"
+          [routerLink]="['/project', project.id]">
+          <div class="project-image">
+            <img [src]="project.imageUrl" [alt]="project.title">
+            <div class="project-overlay">
+              <span class="view-project">View Project →</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="project-category">{{ project.category }}</span>
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-location">{{ project.location }} • {{ project.year }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section" @fadeInUp>
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <h3 class="stat-number">150+</h3>
+          <p class="stat-label">Projects Completed</p>
+        </div>
+        <div class="stat-item">
+          <h3 class="stat-number">25+</h3>
+          <p class="stat-label">Countries</p>
+        </div>
+        <div class="stat-item">
+          <h3 class="stat-number">50+</h3>
+          <p class="stat-label">Awards Won</p>
+        </div>
+        <div class="stat-item">
+          <h3 class="stat-number">20+</h3>
+          <p class="stat-label">Years Experience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

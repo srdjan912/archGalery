@@ -1,0 +1,85 @@
+<div class="project-detail" *ngIf="project" @fadeIn>
+  <!-- Back Button -->
+  <div class="back-nav">
+    <a routerLink="/" class="back-btn">← Back to Gallery</a>
+  </div>
+
+  <!-- Hero Image -->
+  <div class="detail-hero">
+    <img [src]="project.imageUrl" [alt]="project.title">
+    <div class="hero-gradient"></div>
+  </div>
+
+  <!-- Project Info -->
+  <div class="container">
+    <div class="detail-content">
+      <div class="detail-header">
+        <span class="detail-category">{{ project.category }}</span>
+        <h1 class="detail-title">{{ project.title }}</h1>
+        <p class="detail-meta">{{ project.location }} • {{ project.year }}</p>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          <h2 class="section-heading">Overview</h2>
+          <p class="detail-description">{{ project.description }}</p>
+
+          <!-- Image Gallery -->
+          <div class="image-gallery" *ngIf="project.images && project.images.length">
+            <h2 class="section-heading">Gallery</h2>
+            <div class="gallery-grid">
+              <div class="gallery-item" *ngFor="let image of project.images">
+                <img [src]="image" [alt]="project.title">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="detail-sidebar">
+          <div class="info-card">
+            <h3 class="info-title">Project Details</h3>
+            <div class="info-item">
+              <span class="info-label">Architect</span>
+              <span class="info-value">{{ project.architect }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Location</span>
+              <span class="info-value">{{ project.location }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Year</span>
+              <span class="info-value">{{ project.year }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Area</span>
+              <span class="info-value">{{ project.area }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Category</span>
+              <span class="info-value">{{ project.category }}</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Related Projects -->
+      <div class="related-section" *ngIf="relatedProjects.length">
+        <h2 class="section-heading">Related Projects</h2>
+        <div class="related-grid">
+          <article 
+            *ngFor="let related of relatedProjects" 
+            class="related-card"
+            [routerLink]="['/project', related.id]">
+            <div class="related-image">
+              <img [src]="related.imageUrl" [alt]="related.title">
+            </div>
+            <div class="related-info">
+              <h3 class="related-title">{{ related.title }}</h3>
+              <p class="related-location">{{ related.location }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

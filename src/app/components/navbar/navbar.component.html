@@ -1,0 +1,21 @@
+<nav class="navbar">
+  <div class="container nav-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-text">ARCH</span>
+      <span class="logo-accent">GALLERY</span>
+    </a>
+    
+    <div class="nav-links" [class.open]="isMenuOpen">
+      <a routerLink="/" class="nav-link" (click)="toggleMenu()">Home</a>
+      <a routerLink="/" fragment="gallery" class="nav-link" (click)="toggleMenu()">Projects</a>
+      <a routerLink="/about" class="nav-link" (click)="toggleMenu()">About</a>
+      <a routerLink="/contact" class="nav-link" (click)="toggleMenu()">Contact</a>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()" [class.open]="isMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>

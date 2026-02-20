@@ -1,0 +1,110 @@
+<div class="contact-page">
+  <section class="contact-hero" @fadeInUp>
+    <div class="container">
+      <h1 class="page-title">Contact Us</h1>
+    </div>
+  </section>
+
+  <section class="contact-content">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info" @fadeInUp>
+          <h2>Contact Information</h2>
+          <p class="info-text">Have a question or want to feature your project? Reach out to us and we'll get back to you as soon as possible.</p>
+          
+          <div class="info-items">
+            <div class="info-item">
+              <div class="info-icon icon-location"></div>
+              <div>
+                <h3>Address</h3>
+                <p>123 Architecture Lane<br>Design District, NY 10001</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon icon-email"></div>
+              <div>
+                <h3>Email</h3>
+                <p>hello&#64;archgallery.com<br>info&#64;archgallery.com</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon icon-phone"></div>
+              <div>
+                <h3>Phone</h3>
+                <p>+1 (555) 123-4567<br>Mon-Fri, 9am-6pm EST</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon icon-social"></div>
+              <div>
+                <h3>Social Media</h3>
+                <p>&#64;archgallery on all platforms</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrapper" @fadeInUp>
+          <div class="success-message" *ngIf="submitted">
+            <h3>✓ Message Sent!</h3>
+            <p>Thank you for contacting us. We'll get back to you shortly.</p>
+          </div>
+
+          <form class="contact-form" *ngIf="!submitted" (ngSubmit)="onSubmit()">
+            <h2>Send us a Message</h2>
+            
+            <div class="form-group">
+              <label for="name">Your Name *</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name"
+                [(ngModel)]="formData.name"
+                required
+                placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email"
+                [(ngModel)]="formData.email"
+                required
+                placeholder="john&#64;example.com">
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input 
+                type="text" 
+                id="subject" 
+                name="subject"
+                [(ngModel)]="formData.subject"
+                placeholder="Project Inquiry">
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea 
+                id="message" 
+                name="message"
+                [(ngModel)]="formData.message"
+                required
+                rows="6"
+                placeholder="Tell us about your inquiry..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
